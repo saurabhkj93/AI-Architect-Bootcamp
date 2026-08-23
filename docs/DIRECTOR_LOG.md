@@ -1,6 +1,6 @@
 # Director Log
 
-**Version:** 3.0
+**Version:** 3.1
 
 **Last Updated:** 23 August 2026
 
@@ -62,8 +62,10 @@ Recent reasoning naturally asks:
 - Who owns the decision?
 - What contract should exist?
 - What happens when the owner is unavailable?
+- When should communication be synchronous or asynchronous?
+- What happens when an event is duplicated or partially processed?
 
-This is an important transition toward architecture thinking.
+This is an important transition toward architecture and distributed-systems thinking.
 
 ---
 
@@ -111,6 +113,79 @@ When a required domain is unavailable, the solution should reflect the business 
 
 ---
 
+# New Distributed-Systems Findings
+
+## Synchronous vs Asynchronous
+
+The Builder correctly reasoned that synchronous communication is appropriate when a business operation cannot proceed without the result of another domain, while asynchronous communication is appropriate when downstream work can complete later.
+
+Key correction established:
+
+> Different domains do not automatically imply asynchronous communication. The business dependency and required timing determine the pattern.
+
+The same event may be handled synchronously by one consumer and asynchronously by another depending on the consumer's business requirement.
+
+## Events and Eventual Consistency
+
+A business fact such as `GST_FILING_COMPLETED` can be published for independent consumers.
+
+If Billing is unavailable, the filing can remain successful while Billing catches up later. This introduced eventual consistency and failure isolation.
+
+The Builder correctly identified that Billing owns recovery of its own invoice state when Billing has responsibility and its own database.
+
+## Idempotency
+
+The Builder initially reasoned that a consumer could simply avoid updating when the state is unchanged. The discussion refined this into the more general principle:
+
+> Idempotency means repeated processing of the same logical operation has the same final business effect as processing it once.
+
+A unique event/operation ID can help detect duplicate delivery.
+
+Examples:
+
+```text
+Set status = PAID  → naturally easier to make idempotent
+Add ₹100            → not naturally idempotent
+```
+
+The key question is:
+
+> What if I receive the same operation twice?
+
+## Atomicity
+
+Atomicity was then introduced to address a different failure mode:
+
+> What if an operation partially succeeds?
+
+For example, updating an invoice and recording an event as processed should be one local database transaction when they belong to the same database:
+
+```text
+BEGIN
+    update invoice
+    record event_id
+COMMIT
+```
+
+If something fails, rollback allows safe retry.
+
+Important distinction:
+
+- **Idempotency** → protects against duplicate execution.
+- **Atomicity** → protects against partial execution.
+
+## Separate Databases
+
+When two domains have separate databases, their database transactions cannot simply be one shared local transaction.
+
+The business owner of each responsibility owns its own state and recovery mechanism.
+
+This reinforces the deeper rule:
+
+> The business owner owns the state and mechanisms required to keep its responsibility correct; database ownership follows from that responsibility.
+
+---
+
 # Project Builder Application
 
 The product mission is to help businesses and CAs achieve compliance so they can focus on their goals without worrying about compliance obligations being missed.
@@ -148,6 +223,10 @@ Compliance should not decide which payment gateway to use if Payment owns that d
 
 The document lifecycle belongs to Document Management. Extracted or interpreted information belongs to the relevant business context. A PAN used for client identity can belong to Client Management while Compliance uses it for compliance work.
 
+### Orders / Payments / Wallets
+
+Simpler examples were used to make distributed-systems concepts clearer without requiring CA-domain expertise. These examples should be preferred when GST or billing terminology starts obscuring the architecture lesson.
+
 ---
 
 # Mentoring Strategy Update
@@ -164,11 +243,13 @@ Project Builder is the laboratory, not the syllabus.
 
 Keep explanations focused. Reduce excessive praise and unnecessary words. Use examples when they clarify the concept rather than extending the lesson for its own sake.
 
+The Builder also clarified that CA/compliance terminology can sometimes obscure architecture. Prefer simple examples first, then map the principle back to Project Builder when useful.
+
 ---
 
 # Current Learning Position
 
-**Domain Thinking → Domain-to-Domain Communication**
+**Domain Thinking → Domain-to-Domain Communication → Distributed-Systems Foundations**
 
 Completed reasoning:
 
@@ -182,14 +263,25 @@ Boundary
 Contract
     ↓
 Domain Interaction
+    ↓
+Synchronous / Asynchronous
+    ↓
+Events
+    ↓
+Eventual Consistency
+    ↓
+Idempotency
+    ↓
+Atomicity
 ```
 
-Current open questions:
+Next concepts to derive:
 
-- Synchronous vs asynchronous domain interaction
-- Events as business communication
-- Consistency trade-offs
-- Failure behavior across domain boundaries
+- Message brokers and why they are useful
+- Acknowledgements and retries
+- At-least-once delivery
+- The transactional outbox and the failure between committing business state and publishing an event
+- Dead-letter handling and recovery
 
 Do not jump directly into framework implementation. Establish the business and architectural reasoning first.
 
