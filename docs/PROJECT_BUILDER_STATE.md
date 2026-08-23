@@ -1,6 +1,6 @@
 # Project Builder State
 
-**Repository Version:** v0.5.0  
+**Repository Version:** v0.6.0  
 **Last Updated:** 23 August 2026  
 **Current Rank:** Builder II – Software Craftsman  
 **Current Phase:** Phase 2 — Building Software / Architecture Foundations  
@@ -342,6 +342,171 @@ This is the practical value of responsibility, ownership, abstraction, and contr
 
 ---
 
+# Domain-to-Domain Communication — New Findings
+
+## 14. Synchronous vs Asynchronous Communication
+
+The communication pattern should be chosen from the business dependency and timing requirement, not merely because two domains are separate.
+
+### Synchronous
+
+Use synchronous communication when the caller needs the other domain's result before its own business operation can complete.
+
+Example:
+
+```text
+Compliance
+    ↓ request PAN
+Client Management
+    ↓ PAN
+Compliance continues filing
+```
+
+### Asynchronous
+
+Use asynchronous communication when downstream work does not need to complete before the initiating business operation can succeed.
+
+Example:
+
+```text
+Document uploaded
+      ↓
+Document stored successfully
+      ↓
+Upload operation succeeds
+      ↓
+notification can happen later
+```
+
+A key rule established:
+
+> Ask “Does A need B's result before A can complete its business operation?” rather than “Are A and B different domains?”
+
+The same business event can be handled differently by different consumers depending on each consumer's business requirement.
+
+## 15. Events
+
+A completed business action can be communicated as a business event.
+
+Example:
+
+```text
+GST_FILING_COMPLETED
+```
+
+Multiple consumers can independently react:
+
+```text
+GST_FILING_COMPLETED
+        ↓
+   ┌────┼─────────┐
+   ↓    ↓         ↓
+Billing Analytics Notification
+```
+
+The event represents a business fact rather than an instruction to expose another domain's internal implementation.
+
+## 16. Failure Isolation and Eventual Consistency
+
+A downstream consumer failing should not automatically invalidate an already-completed business fact.
+
+Example:
+
+```text
+GST Filing     = COMPLETED
+Billing        = PENDING UPDATE
+Analytics      = PENDING UPDATE
+Notification   = PENDING
+```
+
+Later, consumers catch up.
+
+This is eventual consistency: different domain states may temporarily disagree while asynchronous processing is in progress, but the system is designed to converge to the desired state.
+
+The owner of the downstream business responsibility owns its recovery.
+
+If Billing is unavailable, Billing owns retrying/recovering its invoice state. GST Filing should not reach into Billing's database to repair it.
+
+## 17. Idempotency
+
+Idempotency addresses duplicate execution.
+
+> Processing the same operation multiple times should have the same final business effect as processing it once.
+
+Example of a naturally idempotent operation:
+
+```text
+Set order status = PAID
+```
+
+Repeated execution still ends at `PAID`.
+
+Example of a non-idempotent operation:
+
+```text
+Add ₹100 to wallet
+```
+
+Repeating it twice produces a different result.
+
+Distributed systems must often assume that the same logical message can be delivered more than once. A unique event/operation ID can allow a consumer to detect that an operation has already been processed.
+
+Important correction:
+
+> Idempotency is not simply “if the current state looks the same, do nothing.” The system may need to identify the specific operation that has already been applied.
+
+## 18. Atomicity
+
+Atomicity addresses partial execution.
+
+If two changes must form one logical transaction, they should either both succeed or both fail.
+
+Example:
+
+```text
+BEGIN TRANSACTION
+    update invoice
+    record event_id as processed
+COMMIT
+```
+
+If something fails:
+
+```text
+ROLLBACK
+```
+
+This prevents a state where the invoice was changed but the event was not recorded as processed, or vice versa.
+
+A useful distinction:
+
+| Concept | Core question |
+|---|---|
+| Idempotency | What if I receive the same operation twice? |
+| Atomicity | What if the operation partially succeeds? |
+
+They solve different failure modes and often work together.
+
+## 19. Separate Databases and Ownership
+
+When GST Filing and Billing have separate databases, their database transactions cannot be one shared local transaction.
+
+The correct ownership model is:
+
+```text
+GST Filing
+    owns filing state and the fact that filing completed
+
+Billing
+    owns invoice state and recovery of its own event processing
+```
+
+The deeper principle is:
+
+> The business owner owns the state and mechanisms needed to keep its responsibility correct; database ownership follows from that responsibility.
+
+---
+
 # Project Builder Business Model — Current Understanding
 
 The product exists to help companies and CAs achieve compliance so they can focus on their actual business goals and sleep peacefully without worrying about compliance obligations being missed.
@@ -391,6 +556,10 @@ When designing a system, ask:
 8. What happens when another unit is unavailable?
 9. Does a proposed solution accidentally create a second owner?
 10. Is this actually a business domain, or merely a technical capability?
+11. Does the caller need the result before its business operation can complete?
+12. Can the message arrive more than once?
+13. Can processing partially succeed?
+14. Who owns recovery when a downstream consumer fails?
 
 ---
 
@@ -410,33 +579,48 @@ Project Builder is the laboratory for applying concepts. It is not intended to r
 
 Sessions should be concise and focused. Avoid excessive praise and unnecessary verbosity; use examples when they clarify a difficult concept.
 
+The Builder also clarified that CA/compliance terminology can sometimes obscure the architecture lesson. Use simpler examples first—orders, payments, notifications, accounts, documents—and map back to Project Builder where useful.
+
 ---
 
 # Current Session Position
 
-The current learning thread is **Domain Thinking → Domain-to-Domain Communication**.
+The current learning thread is **Domain Thinking → Domain-to-Domain Communication → Distributed-systems foundations**.
 
-We have established:
+Completed reasoning:
 
 ```text
-Domain ownership
-      ↓
+Responsibility
+    ↓
+Ownership
+    ↓
 Boundary
-      ↓
+    ↓
 Contract
-      ↓
-Domain interaction
+    ↓
+Domain Interaction
+    ↓
+Synchronous / Asynchronous
+    ↓
+Events
+    ↓
+Eventual Consistency
+    ↓
+Idempotency
+    ↓
+Atomicity
 ```
 
 Next questions:
 
-- When should a domain call another domain synchronously?
-- When should an operation become asynchronous?
-- When are events appropriate?
-- What is the business meaning of an event?
-- What consistency trade-offs follow from asynchronous communication?
+- Why do we need a message broker?
+- What do acknowledgements and retries mean?
+- Why is at-least-once delivery common?
+- What happens if a service commits its business transaction but crashes before publishing its event?
+- Why does the transactional outbox pattern exist?
+- How should failed messages eventually be isolated and recovered?
 
-These concepts should be learned generally first and then applied to Project Builder.
+Do not jump directly into Kafka or framework implementation. Establish the business and architectural reasoning first.
 
 ---
 
@@ -471,5 +655,9 @@ Progress is measured by the Builder's ability to reason independently about:
 - Change isolation
 - Failure behavior
 - System trade-offs
+- Synchronous vs asynchronous communication
+- Events and consistency
+- Idempotency
+- Atomicity
 
 The goal is not to memorize architecture principles. The goal is to derive sound decisions from business reality.
