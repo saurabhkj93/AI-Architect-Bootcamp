@@ -1,14 +1,12 @@
 # CURRENT_CONTEXT
 
 > This document is the short-lived resume checkpoint for Project Builder.
->
 > Update it after meaningful learning sessions so the apprenticeship can resume even if a chat ends or there is a gap.
->
 > Historical milestones belong in `PROJECT_BUILDER_STATE.md`.
 
 ## Repository Version
 
-v0.5.0
+v0.6.0
 
 ## Last Updated
 
@@ -22,22 +20,62 @@ The long-term roadmap remains unchanged: Phase 1 Learning Reality → Phase 2 Bu
 
 ## Current Learning Track
 
-Domain Thinking and business-aligned architecture foundations.
+Domain Thinking → Domain-to-Domain Communication → Distributed-systems foundations.
 
-## What We Have Recently Learned
+## Today's Learning
 
-- Responsibility should belong to a clear unit.
-- Business changes should primarily affect the unit that owns the corresponding responsibility.
-- Abstraction hides implementation details that callers do not need to know.
-- Dependency inversion means the higher-level business owner controls the contract rather than depending on a concrete implementation.
-- Contracts define what a capability promises, not how it implements the promise.
-- Business domains are discovered from real business responsibilities; they are not invented by software.
-- Technical capabilities such as AI, OCR, Email, Notification, Storage, and Authentication are enablers and are not automatically business domains.
-- Business data should remain owned by the domain responsible for its business meaning/lifecycle.
-- A domain may use another domain's information through a defined contract rather than reaching into its implementation or database.
-- Needing data does not imply owning that data.
-- Availability problems should not be solved by accidentally creating a second owner of business data.
-- A domain can temporarily cache/use another domain's data without becoming its business owner, provided ownership remains explicit.
+We moved from synchronous vs asynchronous communication into events, failure isolation, eventual consistency, idempotency, and atomicity.
+
+### Synchronous vs Asynchronous
+
+- Synchronous communication is appropriate when the caller needs the other domain's result before its own business operation can complete.
+- Asynchronous communication is appropriate when the downstream work does not need to complete before the initiating operation can succeed.
+- The decision is based on the business dependency and required timing, not simply on the fact that two domains are different.
+- The same business event can lead to different communication patterns for different consumers depending on each consumer's business requirement.
+
+### Events and Failure Isolation
+
+- A completed business action can be represented as a business event, such as `GST_FILING_COMPLETED`.
+- Downstream consumers can process that event independently.
+- If Billing is temporarily unavailable after a filing has succeeded, the filing remains successful; Billing is responsible for recovering and bringing its own state up to date.
+- A downstream failure should not automatically invalidate an already-completed business fact.
+
+### Eventual Consistency
+
+Asynchronous processing can temporarily leave domains in different states:
+
+```text
+GST Filing     = COMPLETED
+Billing        = PENDING UPDATE
+Analytics      = PENDING UPDATE
+Notification   = PENDING
+```
+
+Later, consumers catch up and the system reaches the desired state. This is eventual consistency.
+
+### Idempotency
+
+- Distributed systems may deliver the same logical event more than once.
+- Idempotency means processing the same operation multiple times produces the same final business result as processing it once.
+- `Set status = PAID` can be made naturally idempotent; `Add ₹100` is not naturally idempotent.
+- A consumer can use a unique event/operation ID to detect an event it has already processed.
+- Checking only whether the current state looks the same is not a general idempotency solution; the system may need to identify the specific operation that was already applied.
+
+### Atomicity
+
+- Atomicity addresses partial execution: related changes should either all succeed or all fail as one transaction.
+- Example: updating an invoice and recording an event as processed should be one atomic database transaction when they belong to the same database.
+- If one part fails, the transaction rolls back so a retry can safely attempt the work again.
+- Idempotency answers `What if I receive the same operation twice?`; atomicity answers `What if the operation partially succeeds?`.
+
+### Ownership of Recovery
+
+When domains have separate databases, they cannot share one database transaction across the boundary.
+
+- GST Filing owns the fact that the filing completed.
+- Billing owns its invoice state and its recovery/retry processing.
+- GST Filing should not reach into Billing's database to repair Billing's state.
+- The deeper principle is that the business owner owns the state and mechanisms needed to keep its responsibility correct; database ownership follows from that responsibility.
 
 ## Current Domain Thinking Model
 
@@ -56,58 +94,49 @@ Contracts
       ↓
 Domain-to-Domain Interaction
       ↓
+Communication Pattern
+      ↓
+Events / Consistency / Failure Handling
+      ↓
 Technical Capabilities
       ↓
 Implementation
 ```
 
-## Project Builder Application
+## Learning Preference Clarification
 
-Current example domains/capabilities discussed for the CA/compliance product include:
-
-Business domains:
-- Client Management
-- Document Management
-- Compliance
-- Billing
-- Communication
-
-Technical/shared capabilities:
-- AI
-- OCR / extraction
-- Email
-- Notification
-- Authentication
-- Storage
-- Audit logging
-
-Example boundary:
-- Document Management owns the document lifecycle.
-- Compliance owns compliance operations and compliance interpretation.
-- If Compliance needs a client's PAN, Client Management remains the owner of the client information and exposes the required information through a contract.
+GST, billing, and compliance terminology can sometimes distract from the architecture lesson. Use simple examples first (orders, payments, notifications, accounts, documents) and map the principle back to Project Builder only when useful. The Builder does not need CA-domain expertise to learn architecture.
 
 ## Current Stopping Point
 
-We are discussing what should happen when one business domain needs another domain's information and the owning domain is temporarily unavailable.
+We have established the basic reasoning behind:
 
-Latest conclusion:
-- Compliance should not become the owner merely because Client Management is unavailable.
-- Depending on business needs, the requesting operation can retry, fail gracefully, or move to a pending/asynchronous state.
-- The technical availability strategy must not silently create a second business owner.
+- synchronous vs asynchronous communication
+- business events
+- failure isolation
+- eventual consistency
+- duplicate delivery
+- idempotency
+- atomicity and transactions
+- ownership of downstream recovery
 
 ## Next Session
 
-Continue Domain Thinking with domain-to-domain communication:
+Continue from here by deriving how reliable asynchronous event delivery works, without jumping directly into Kafka or framework implementation.
 
-1. When should one domain call another through a synchronous contract?
-2. When should communication become asynchronous?
-3. When do events make sense?
-4. What does an event mean from a business perspective?
-5. Apply the distinction to Project Builder only after understanding the general principle.
+Next concepts:
+
+1. Message brokers and why they are useful.
+2. Acknowledgements and retries.
+3. At-least-once delivery.
+4. The transactional outbox and the failure between committing business state and publishing an event.
+5. Dead-letter handling and recovery.
+
+Keep the reasoning business-first before introducing tooling.
 
 ## Learning Rhythm Decision
 
-The Builder raised a valid concern that recent sessions were becoming too startup-heavy. The curriculum remains the priority; Project Builder is the application laboratory, not the syllabus itself.
+The curriculum remains the priority; Project Builder is the application laboratory, not the syllabus itself.
 
 Target session balance:
 - ~70% architecture/engineering curriculum
