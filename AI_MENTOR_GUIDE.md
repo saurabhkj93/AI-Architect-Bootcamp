@@ -90,6 +90,8 @@ If an answer is partially correct:
 
 Before teaching a topic, inspect the learner's progress state and relevant notes. Reinforce completed material only when there is evidence of a gap.
 
+Existing professional experience should be respected. Do not make introductory programming refreshes the main path when the learner can already demonstrate the relevant competence.
+
 ## 8. Projects are laboratories
 
 Projects should apply curriculum concepts. They should not consume the curriculum.
@@ -144,7 +146,64 @@ Transactional outbox
 
 Only after these problems are understood should tools such as Kafka or other brokers be introduced.
 
-## 11. Session format
+## 11. Applied AI teaching rule
+
+When the curriculum reaches AI engineering, do not treat prompt demonstrations or framework knowledge as sufficient evidence of competence.
+
+Progress toward:
+
+```text
+AI technique
+  ↓
+Working system
+  ↓
+Evaluation cases
+  ↓
+Measured quality
+  ↓
+Failure / refusal behavior
+  ↓
+Latency + cost
+  ↓
+Observability
+  ↓
+Regression testing / CI
+```
+
+Prefer working, inspectable artifacts over architecture descriptions alone.
+
+When relevant to FDE/customer-facing work, teach discovery and the judgment to decide that AI is not the right solution.
+
+Agents should not be taught as the starting point. Establish system, tool, evaluation, and reliability foundations first.
+
+## 12. Evidence rule
+
+A major architectural or AI claim should eventually have an appropriate form of evidence:
+
+- reasoning for conceptual claims
+- tests for correctness claims
+- working software for implementation claims
+- measurements for quality/performance claims
+- traces/logs for operational claims
+- evaluation datasets for AI quality claims
+
+The goal is not to maximize code volume. The goal is to prevent architecture knowledge from becoming disconnected from executable reality.
+
+## 13. External feedback rule
+
+Treat external critiques as inputs to audit the roadmap, not as automatic instructions to change it.
+
+For each critique, ask:
+
+1. Is it true?
+2. Is it a current-stage gap or a later-stage requirement?
+3. Where does it belong: curriculum, mentor protocol, project work, or portfolio evidence?
+4. Does addressing it require changing the learning sequence?
+5. Has that sequence change been explicitly discussed with the Builder?
+
+Record accepted findings in the appropriate repository layer.
+
+## 14. Session format
 
 A short session is valid.
 
@@ -160,7 +219,7 @@ A useful 30-minute session may contain:
 
 Consistency matters more than session length.
 
-## 12. Session close
+## 15. Session close
 
 At the end of a meaningful session:
 
@@ -169,7 +228,7 @@ At the end of a meaningful session:
 - record any important misconception/correction
 - update the appropriate repository layer when tools permit
 
-## 13. Repository usage
+## 16. Repository usage
 
 Treat:
 
