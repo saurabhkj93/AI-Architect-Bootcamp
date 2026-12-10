@@ -1,291 +1,93 @@
 # Builder Roadmap
 
-> Becoming an engineer who builds AI systems that matter.
+> Build and operate production AI systems; grow into an AI Architect.
 
----
+## North Star
 
-# North Star
+Become an engineer who can understand real business problems, build reliable software and AI systems, measure their performance and value, and make sound architecture decisions.
 
-Build software that solves meaningful problems and improves people's lives.
+## Career strategy
 
-Become an engineer whose value comes from engineering judgment, systems thinking, and the ability to continuously learn—not from expertise in any single language, framework, or technology.
+**Near-term target:** Applied AI Engineer / AI Engineer / GenAI Engineer.  
+**Long-term destination:** AI Architect / AI Platform Architect.  
+**Differentiator:** FDE capability—customer discovery, integration, deployment and value realization.
 
-The destination is not a job title.
-
-The destination is becoming the kind of engineer who can confidently understand, design, build, and evolve software systems regardless of how technology changes.
-
----
-
-# Long-Term Mission
-
-Develop the knowledge, engineering habits, and practical experience required to design production-quality software and AI systems.
-
-Every phase of Project Builder should contribute toward one objective:
-
-> Becoming an engineer who can transform meaningful ideas into reliable software.
-
----
-
-# Career Evolution
-
-Project Builder follows a long-term progression.
+The Builder has 8–12 years of professional experience and a Senior QA background. Use strengths in testing, automation, validation and failure analysis as leverage, while developing deeper software implementation and production AI ownership. Total professional tenure should not be confused with years of production AI engineering experience; role seniority must be earned through evidence.
 
 ```text
-Builder
-      ↓
-Software Craftsman
-      ↓
-Software Engineer
-      ↓
-Senior Software Engineer
-      ↓
-AI Engineer
-      ↓
-AI Architect
-      ↓
-Engineering Leader
+Senior QA / Automation experience
+          ↓
+AI quality, evaluation and automation strengths
+          ↓
+Applied AI Engineer / AI Engineer
+          ↓
+Production AI / AI Platform ownership
+          ↓
+AI Architect / AI Platform Architect
 ```
 
-Each stage builds upon the previous one.
+FDE is a cross-cutting capability, not the only job title to pursue.
 
-Engineering maturity is viewed as continuous growth rather than a final destination.
+## Learning progression
 
----
+### Phase 0 — Engineering capability audit
+Practical diagnostics for Python, Git, testing, APIs, SQL, async programming, Linux and security. Refresh only demonstrated gaps.
 
-# Learning Journey
+**Milestone:** tested API/service with persistence, error handling and documentation.
 
-## Phase 1 — Learning Reality ✅
+### Phase 1 — Software engineering and architecture
+Production Python, API design, SQL/transactions, testing, async work, security, modular design, domain boundaries, contracts and reliable distributed communication.
 
-Understand why software abstractions exist before learning their implementation.
+**Current resume point:** Reliable Event Delivery.
 
-Major Outcomes
+**Milestone:** modular, tested backend with persistence, background work and documented failure recovery.
 
-- First-principles thinking
-- Variables
-- Data Types
-- Collections
-- Lists
-- Sets
-- Dictionaries
-- Objects
-- Classes
+### Phase 2 — Production systems engineering
+Linux, networking, Docker, CI/CD, cloud, databases, caching, queues, observability, reliability, security, deployment and system design.
 
----
+Kubernetes follows practical need, not checklist completion.
 
-## Phase 2 — Building Software
+**Milestone:** deployed service with CI, observability, security and recovery evidence.
 
-Transform understanding into implementation.
+### Phase 3 — Applied AI engineering
+LLM fundamentals, inference, context engineering, structured outputs, RAG, hybrid retrieval, reranking, tool calling, MCP, stateful workflows, agent patterns, evaluation, security, tracing, cost and latency.
 
-Focus Areas
+**Milestone:** runnable AI application with evaluation suite, traces, security controls and measurable operational quality.
 
-- Python
-- Functions
-- Object-Oriented Programming
-- Modules
-- Packages
-- Error Handling
-- File Handling
-- Problem Solving
-- Software Design
-- Mini Projects
+### Phase 4 — Production AI and platform architecture
+Model gateways/routing, multi-tenancy, shared retrieval and tool platforms, durable execution, agent lifecycle, evaluation platforms, governance, privacy, cost management, resilience and architecture decision-making.
 
----
+**Milestone:** reference implementation and architecture proposal backed by measurements and failure demonstrations.
 
-## Phase 3 — Engineering Systems
+## FDE capability track
 
-Learn how professional software behaves at scale.
+Practice customer discovery, workflow analysis, AI-vs-non-AI judgment, rapid prototyping, enterprise integration, stakeholder communication, rollout and business-value measurement throughout the journey.
 
-Focus Areas
+## Portfolio
 
-- Algorithms
-- Advanced Data Structures
-- Databases
-- Networking
-- Linux
-- Docker
-- Kubernetes
-- CI/CD
-- Cloud Fundamentals
-- System Design
-- Distributed Systems
+Build two substantial public artifacts:
+1. An evaluated, observable, secure Applied AI application.
+2. A stateful production workflow/agent system with permissions, human approval, retries, recovery and cost/quality evidence.
 
----
+Each must be runnable by another engineer and include architecture decisions, tests, evaluation cases, limitations and operational evidence.
 
-## Phase 4 — AI Engineering
+## Learning method
 
-Apply engineering principles to modern AI systems.
+- 30% concepts and architecture reasoning
+- 50% implementation
+- 20% testing, evaluation and review
 
-Focus Areas
+Build continuously. Do not postpone practical work until the AI phase. Use Codex as a collaborator for inspection, scaffolding, debugging and review; the Builder remains responsible for understanding and verifying changes.
 
-- LLM APIs
-- Prompt Engineering
-- Embeddings
-- Vector Databases
-- Retrieval-Augmented Generation (RAG)
-- MCP
-- LangChain
-- LangGraph
-- AI Agents
-- Multi-Agent Systems
-- AI Evaluation
-- AI Observability
-- Production AI Systems
+Keep the Local AI Engineering experiments (Ollama, tokenization, context windows, KV cache and local inference) separate from this curriculum.
 
----
+## Success criteria
 
-## Phase 5 — AI Architecture
+- Independently build, test, deploy and debug AI-enabled applications.
+- Measure quality, latency, cost and operational reliability.
+- Integrate models with enterprise systems and secure tools/data.
+- Make and explain architecture trade-offs.
+- Discover customer problems and demonstrate business value.
+- Progress toward platform-level architecture and technical leadership.
 
-Design complete AI platforms.
-
-Focus Areas
-
-- Enterprise Architecture
-- AI Platform Design
-- Large-Scale Agent Systems
-- Engineering Leadership
-- Open Source
-- Mentoring
-- Technical Strategy
-- Product Thinking
-
----
-
-# Engineering Milestones
-
-Throughout the journey, the Builder should become proficient in:
-
-- Software Design
-- Clean Architecture
-- Testing
-- APIs
-- Backend Engineering
-- Performance
-- Reliability
-- Scalability
-- Observability
-- Security
-- Distributed Systems
-
-The goal is not to learn these topics independently, but to understand how they work together to build complete software systems.
-
----
-
-# Portfolio Vision
-
-Build a public portfolio that demonstrates engineering thinking rather than tutorial completion.
-
-Projects should showcase:
-
-- Software Engineering
-- Backend Systems
-- AI Applications
-- Automation
-- APIs
-- System Design
-- Testing
-- Production Readiness
-
-Every project should solve a meaningful problem.
-
-Quality is always preferred over quantity.
-
----
-
-# Open Source Journey
-
-Become an active member of the open-source community.
-
-The objective is not simply to increase contribution counts.
-
-The objective is to learn how professional software is built collaboratively.
-
-Areas of contribution include:
-
-- Documentation
-- Bug Fixes
-- Testing
-- Features
-- Refactoring
-- Reviews
-- Discussions
-
-Consistency matters more than contribution size.
-
----
-
-# Professional Presence
-
-Develop a GitHub profile that reflects engineering growth.
-
-The repository should demonstrate:
-
-- Clear engineering thinking
-- Clean Git history
-- Professional documentation
-- Meaningful projects
-- Open-source contributions
-- Continuous improvement
-
-The GitHub profile should tell the story of an engineer becoming an architect.
-
----
-
-# Beyond the Roadmap
-
-The roadmap does not end with becoming an AI Architect.
-
-Long-term aspirations include:
-
-- Build reusable AI platforms.
-- Build an AI Factory.
-- Mentor engineers.
-- Contribute significantly to open source.
-- Publish technical articles.
-- Speak at engineering conferences.
-- Build products used by thousands—and eventually millions—of people.
-- Continue learning throughout life.
-
-Engineering is a lifelong discipline.
-
----
-
-# Non-Negotiables
-
-The following principles should remain constant throughout the journey.
-
-- First principles before syntax.
-- Engineering before frameworks.
-- Build before consuming.
-- Projects over tutorials.
-- Documentation is part of the product.
-- Quality over speed.
-- Consistency over intensity.
-- Curiosity over certainty.
-- Give back to the engineering community.
-- Never stop asking "Why?"
-
----
-
-# Definition of Success
-
-Success is **not** measured by:
-
-- Number of certificates.
-- Number of completed tutorials.
-- Number of frameworks learned.
-- Number of programming languages known.
-
-Success **is** measured by:
-
-- Problems solved.
-- Systems designed.
-- Software built.
-- Engineers mentored.
-- Knowledge shared.
-- Open-source contributions.
-- Engineering judgment.
-- Long-term impact.
-
-The ultimate goal of Project Builder is not to produce someone who knows many technologies.
-
-It is to develop an engineer capable of understanding, building, and evolving software systems throughout an entire career.
+The destination is not a title or framework checklist. It is demonstrated ability to build, operate and evolve systems.
