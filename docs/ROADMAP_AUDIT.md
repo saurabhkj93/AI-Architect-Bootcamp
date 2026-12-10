@@ -1,84 +1,83 @@
-# Roadmap Audit — Applied AI / FDE Feedback
+# Roadmap Audit — Applied AI Career Strategy and Curriculum Redesign
 
-**Date:** 2 September 2026  
-**Status:** Reviewed — no immediate sequencing change
+**Date:** 10 December 2026  
+**Status:** Decision accepted; revised curriculum published
 
-## Why this exists
+## Builder profile and preferences
 
-External feedback challenged the bootcamp on Applied AI/FDE readiness: real AI systems, evaluation, measurable quality, runnable portfolio artifacts, production concerns, customer discovery, implementation volume, and the risk of spending too much time on fundamentals.
+- 8–12 years of professional experience.
+- Senior QA / automation background.
+- Prefers a mix of hands-on building, architecture and customer problem-solving.
 
-This document records the decision so the feedback is not lost in chat history.
+## Career decision
 
-## Director assessment
+**Near-term target:** Applied AI Engineer / AI Engineer / GenAI Engineer.  
+**Long-term destination:** AI Architect / AI Platform Architect.  
+**Differentiator:** FDE capability across customer discovery, integration, deployment and value realization.
 
-The feedback is useful, but it mixes three questions:
+FDE is not the sole target title because the same work appears under multiple titles, including Applied AI, Solutions and Deployment Engineering. AI Architect remains the destination, but architecture roles often require demonstrated ownership of production AI systems and platform-level decisions.
 
-1. Is the current curriculum sound?
-2. Is the curriculum sufficient for an Applied AI/FDE role?
-3. Does the current repository already demonstrate a hireable portfolio artifact?
+The Builder's overall professional experience is valuable, particularly QA, automation, validation and failure analysis. However, total tenure must not be represented as equivalent to years of production AI engineering. Target seniority must be grounded in evidence.
 
-The answers can differ.
+## Why the curriculum changed
 
-The current Phase 2 architecture/distributed-systems work is still the correct resume point. The feedback is primarily a **quality bar for later phases and portfolio execution**, not evidence that the current sequence should be abandoned.
+The original five-phase progression was conceptually sound but too broad and too slow in execution. AI engineering requirements needed a more explicit sequence, and practical implementation needed to start earlier.
 
-## Accepted future requirements
-
-Before or during Phase 4/5, explicitly validate:
-
-- working LLM-backed systems
-- retrieval/grounding where appropriate
-- tool use where appropriate
-- labeled/representative evaluation cases
-- measurable quality
-- faithfulness/groundedness where applicable
-- refusal/failure behavior
-- latency
-- cost
-- tracing/observability
-- prompt/version management
-- regression testing and CI quality gates
-- runnable public portfolio artifacts
-- customer discovery and AI-vs-non-AI judgment if FDE remains a target
-- enough implementation to make architecture claims executable and inspectable
-
-## Sequencing decision
-
-Do **not** jump from the current architecture work directly into agents or AI frameworks merely to satisfy the feedback.
-
-Continue the existing sequence:
+The revised progression is:
 
 ```text
-Phase 2
-  ↓
-Phase 3 Engineering Systems
-  ↓
-Phase 4 AI Engineering
-  ↓
-Phase 5 AI Architecture
+Engineering capability audit
+          ↓
+Software engineering and architecture
+          ↓
+Production systems engineering
+          ↓
+Applied AI engineering
+          ↓
+Production AI systems and platform architecture
 ```
 
-Within Phase 4/5, however, the quality bar is now higher: **learn → build → evaluate → measure → operate → demonstrate**.
+FDE capability is integrated across projects rather than isolated as a separate technology phase.
 
-## Portfolio decision
+## Accepted curriculum changes
 
-GST/compliance examples remain useful teaching cases because they expose architectural failure modes clearly. They are not required to be the final portfolio story.
+- Diagnose existing Python, Git, testing, API, SQL, async, Linux and security skills through a practical exercise; refresh only gaps.
+- Strengthen software engineering with API design, persistence, testing, async work and security.
+- Complete reliable event delivery with implementation and failure tests.
+- Strengthen production systems with deployment, CI/CD, observability, reliability and cloud.
+- Expand AI engineering to include model/inference fundamentals, context engineering, structured outputs, full RAG pipelines, hybrid retrieval, reranking, tool authorization, MCP, workflow/agent state, evaluation, security, tracing, cost and latency.
+- Add production AI/platform topics: model routing, multi-tenancy, durable execution, governance, cost management and resilience.
+- Integrate customer discovery, AI-vs-non-AI judgment, enterprise integration and business-value measurement.
+- Require runnable portfolio artifacts with tests, evaluation, measurements, security and failure evidence.
+- Keep Local AI Engineering (Ollama, tokenization, context windows, KV cache and local inference) separate.
 
-Project Builder should eventually become stronger technical evidence, and at least one later artifact should be easy for an external reviewer to run and inspect.
+## Learning allocation
 
-## Fundamentals decision
+- 30% concepts and architecture reasoning
+- 50% implementation
+- 20% testing, evaluation and review
 
-Do not restart variables/data types/basic programming as the main path. Revisit fundamentals only when evidence of a real gap appears.
+The curriculum is accelerated through diagnostic assessment and immediate implementation—not by skipping foundations required for reliable systems.
 
-## Repository references
+## Portfolio requirements
 
-- `CURRICULUM.md` — future Phase 4/5 quality bar
-- `AI_MENTOR_GUIDE.md` — mentor/evidence/feedback protocol
-- `notes/architecture/applied-ai-readiness-criteria.md` — detailed feedback assessment
-- `docs/CURRENT_CONTEXT.md` — immediate learning resume point
-- `docs/PROJECT_BUILDER_STATE.md` — durable apprenticeship state
+1. Applied AI application with evaluation, observability, security and quality/cost/latency evidence.
+2. Stateful production workflow or agent system with permissions, human approval, retries, recovery and evaluation.
 
-## Current resume point
+Projects must be independently runnable and inspectable.
 
-**Reliable Event Delivery**.
+## Immediate resume point
 
-No change to the immediate learning path was made by this audit.
+The Builder was in a short software-design revision and had not yet answered the bonus-policy separation challenge. Complete it as a warm-up, then resume Reliable Event Delivery and implement the concepts.
+
+## Files updated
+
+- `CURRICULUM.md`
+- `docs/BUILDER_ROADMAP.md`
+- `docs/CURRENT_CONTEXT.md`
+- `AI_MENTOR_GUIDE.md`
+- `docs/ROADMAP_AUDIT.md`
+
+## Decision principle
+
+The goal is not to chase whichever AI title is currently fashionable. Build durable capability to design, implement, evaluate, deploy and operate AI systems, then grow into platform-level architecture and leadership.
