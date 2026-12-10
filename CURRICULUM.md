@@ -1,228 +1,223 @@
-# 🏛️ AI Architect Bootcamp — Curriculum
+# AI Architect Bootcamp — Revised Curriculum
+
+**Career strategy:** Production AI Engineering → Applied AI delivery → AI Architecture  
+**Near-term target:** Applied AI Engineer / AI Engineer / GenAI Engineer  
+**Long-term destination:** AI Architect / AI Platform Architect  
+**Differentiator:** Customer discovery and Forward Deployed Engineering (FDE) capability
 
 ## Mission
 
-Develop the ability to reason from business reality to software architecture, then from software architecture to production AI systems.
+Develop an engineer who can understand business problems, build and operate production AI systems, measure their quality, integrate them into real workflows, and eventually design enterprise AI platforms.
 
-The bootcamp emphasizes **why** abstractions, boundaries, systems, and technologies exist—not memorization of tools.
+The bootcamp develops durable engineering judgment rather than dependence on any one model, framework, or vendor.
 
-## Learning progression
+## Why this sequence
 
-```text
-Reality
-  ↓
-Problem
-  ↓
-Need
-  ↓
-Responsibility
-  ↓
-Ownership
-  ↓
-Abstraction
-  ↓
-Boundary / Contract
-  ↓
-Implementation
-  ↓
-Trade-offs
-  ↓
-Production System
-```
+The Builder has 8–12 years of professional experience, with an established QA background, and prefers a mix of hands-on building, architecture and customer problem-solving. The plan uses that experience as leverage—especially testing, automation, failure analysis and quality—while deliberately closing gaps in software implementation and production AI engineering.
 
-## Phase 1 — Learning Reality
+Professional tenure does not automatically equal production AI engineering seniority. Target role level must be supported by demonstrated engineering ownership and portfolio evidence.
 
-Foundations of programming and computational thinking.
-
-Core areas:
-- variables and data
-- data types
-- collections
-- objects and classes
-- functions
-- abstraction
-- why programming constructs exist
-
-**Exit condition:** the learner can explain why an abstraction exists rather than only use its syntax.
-
-## Phase 2 — Building Software
-
-Move from programming constructs to maintainable software.
-
-Core areas:
-- Python fluency
-- functions and modules
-- OOP
-- packages
-- error handling
-- files and persistence
-- problem solving
-- software design
-- architecture foundations
-- domain thinking
-- responsibilities and ownership
-- boundaries and contracts
-- domain-to-domain communication
-
-Current architecture sequence:
+## Career progression
 
 ```text
-Responsibility
-  ↓
-Ownership
-  ↓
-Boundaries
-  ↓
-Contracts
-  ↓
-Synchronous / Asynchronous Communication
-  ↓
-Events
-  ↓
-Eventual Consistency
-  ↓
-Idempotency
-  ↓
-Atomicity
-  ↓
-Reliable Event Delivery
+Senior QA / Automation experience
+          ↓
+AI quality, evaluation and automation strengths
+          ↓
+Applied AI Engineer / AI Engineer
+          ↓
+Production AI / AI Platform ownership
+          ↓
+AI Architect / AI Platform Architect
 ```
 
-## Phase 3 — Engineering Systems
+FDE is a capability track across this progression, not the only target job title. It adds customer discovery, solution shaping, integration, deployment and value measurement.
 
-Understand how software becomes a production system.
+## Learning principles
 
-Core areas:
-- algorithms
-- advanced data structures
-- databases
-- networking
-- Linux
-- Docker
-- Kubernetes
-- CI/CD
-- cloud fundamentals
-- system design
-- distributed systems
-- reliability and observability
+1. Build continuously; do not postpone implementation until the end of a phase.
+2. Diagnose existing competence before teaching. Do not repeat basic programming without evidence of a gap.
+3. Learn concepts through a real engineering problem, then implement and test them.
+4. Introduce frameworks only when the underlying problem is understood.
+5. Measure working systems: correctness, quality, latency, cost, reliability and user value.
+6. Treat security, privacy, permissions and failure recovery as design requirements.
+7. Keep the Local AI Engineering experiments (Ollama, tokenization, context windows, KV cache and local inference) as a separate track. Transfer relevant insights without merging the curricula.
 
-## Phase 4 — AI Engineering
+## Phase 0 — Engineering capability audit
 
-Build reliable AI-enabled systems.
+**Purpose:** Establish the shortest path from current skills to production software engineering.
 
-Core areas:
-- LLM APIs
-- prompt engineering
-- embeddings
-- vector databases
-- RAG
-- MCP
-- LangChain / LangGraph as tools rather than ends in themselves
-- agents
-- multi-agent systems
-- evaluation
-- observability
-- production AI systems
+Run practical diagnostics rather than a long refresher course:
+- Python fluency, typing, modules, packaging and async programming
+- Git and collaborative development
+- pytest, test design, mocking and debugging
+- HTTP, REST APIs and service integration
+- SQL and relational data modeling
+- Linux and command-line fluency
+- Basic security: authentication, authorization, secrets and input validation
 
-### Phase 4 quality bar
+**Exit evidence:** A small tested API or service that can be run locally, persists data, handles errors and has a clear README. Teach only the gaps exposed by the exercise.
 
-Phase 4 is not complete when the learner can demonstrate prompts or name AI frameworks. The learner should progressively be able to move from:
+## Phase 1 — Software engineering and architecture
 
-```text
-AI technique
-  ↓
-Working AI system
-  ↓
-Evaluation cases
-  ↓
-Measured quality
-  ↓
-Failure / refusal handling
-  ↓
-Latency + cost evidence
-  ↓
-Observability
-  ↓
-Regression testing / CI quality gates
-```
+**Purpose:** Turn programming knowledge into maintainable, testable software.
 
-At least one later project should become a runnable portfolio artifact whose behavior and quality can be inspected by another engineer without relying on the learner's private explanation.
+Core topics:
+- Python for production services
+- Functions, modules, packages, typing and dependency management
+- OOP and composition; responsibilities, cohesion and coupling
+- Error handling, logging and configuration
+- API design, validation and versioning
+- SQL, transactions, migrations and data modeling
+- Unit, integration and contract testing
+- Async programming and background work
+- Domain boundaries, ownership and contracts
+- Synchronous and asynchronous communication
+- Events, eventual consistency, idempotency and atomicity
+- Reliable event delivery: brokers, acknowledgements, retries, outbox, dead-letter handling
+- Security fundamentals and threat-aware design
 
-Agents should be learned after the underlying AI-system, tooling, evaluation, reliability, and observability concepts are understood.
+**Current resume point:** Reliable Event Delivery. Complete this sequence with practical implementation, not an extended theoretical detour.
 
-## Phase 5 — AI Architecture
+**Exit evidence:** A modular backend with tests, persistence, API contracts, background processing and documented failure behavior.
 
-Develop architecture and technical leadership capability.
+## Phase 2 — Production systems engineering
 
-Core areas:
-- enterprise architecture
-- AI platform design
-- large-scale agent systems
-- technical strategy
-- engineering leadership
-- product thinking
-- open source
-- mentoring
+**Purpose:** Learn to deploy, operate and evolve software.
 
-### Phase 5 quality bar
+Core topics:
+- Linux processes, files, permissions and networking tools
+- HTTP, DNS, TLS, TCP basics and API communication
+- Docker and container workflows
+- CI/CD, automated checks and release practices
+- Cloud fundamentals and one major cloud platform
+- Relational database operations, caching and queues
+- Observability: structured logs, metrics, traces and alerts
+- Reliability: timeouts, retries, backoff, circuit breakers and graceful degradation
+- Scalability, capacity and performance
+- Identity, access control, secrets, encryption and secure service integration
+- System design and architecture trade-offs
 
-Architecture work should be backed by executable evidence where appropriate. The learner should be able to connect:
+Kubernetes is introduced when deployment and orchestration needs justify it—not as a checkbox before the learner can deploy a service.
 
-```text
-Business problem
-  ↓
-Architecture decision
-  ↓
-Implementation
-  ↓
-Operational behavior
-  ↓
-Measurement
-  ↓
-Trade-offs
-```
+**Exit evidence:** A deployed service with CI, observability, security controls, documented operational behavior and a basic incident/recovery exercise.
 
-For customer-facing Applied AI / FDE-oriented work, the learner should also be able to perform basic discovery, determine whether AI is appropriate, identify a small useful wedge, and demonstrate measurable value.
+## Phase 3 — Applied AI engineering
 
-## Portfolio and implementation principle
+**Purpose:** Build useful AI applications, not isolated prompt demonstrations.
 
-Architecture writeups are not a substitute for working software.
+### A. Model and LLM foundations
+- Transformer and inference concepts at an engineering level
+- Tokens, tokenization, context windows and KV cache
+- Model capabilities, limitations and selection
+- Hosted model APIs and basic model-serving concepts
+- Structured outputs, schema validation and streaming
+- Context engineering, prompt design and versioning
 
-The apprenticeship should progressively maintain a balance between:
+### B. Retrieval and knowledge systems
+- Embeddings and semantic search
+- Chunking and indexing strategies
+- Vector search and metadata filtering
+- Hybrid retrieval and reranking
+- RAG architecture and grounding
+- Citation/provenance and access-aware retrieval
+- Retrieval and answer-quality evaluation
 
-- reasoning and design
-- implementation
-- failure testing
-- measurement
-- inspectable evidence
+### C. Tool use and workflow engineering
+- Function/tool calling and schema design
+- Tool validation, authorization and least privilege
+- MCP clients and servers
+- Deterministic workflows versus agentic workflows
+- Stateful workflows, persistence and durable execution
+- Human approval and escalation
+- Memory: what to retain, scope, retrieve and delete
+- Agent orchestration and multi-agent patterns only when justified
 
-Project Builder remains the primary application laboratory, but the final portfolio should demonstrate transferable engineering capability rather than depend on GST/compliance examples alone.
+### D. Evaluation, safety and production behavior
+- Representative evaluation datasets
+- Task success, correctness, groundedness and refusal evaluation
+- Regression and adversarial testing
+- Prompt injection, data leakage and unsafe tool use
+- Guardrails and policy enforcement
+- Tracing and debugging across model/tool steps
+- Latency, token usage and cost measurement
+- Rate limits, retries, caching, fallbacks and model routing
+- CI quality gates and release evaluation
 
-## External feedback policy
+Frameworks such as LangChain and LangGraph are implementation tools. Learn their abstractions and trade-offs; do not equate framework familiarity with engineering competence.
 
-External critiques are treated as **inputs to audit the curriculum**, not as automatic instructions to change its sequence.
+**Exit evidence:** A runnable AI application with retrieval or tools where appropriate, an evaluation suite, measured quality, traces, security controls, cost/latency reporting and regression checks.
 
-When credible feedback identifies a missing capability:
+## Phase 4 — Production AI systems and platform architecture
 
-1. Determine whether it is a current-stage gap or a later-stage requirement.
-2. Determine whether it belongs in the curriculum, mentor protocol, project work, or portfolio evidence.
-3. Record it in the appropriate repository layer.
-4. Discuss any sequencing change before making it.
+**Purpose:** Move from one AI application to systems and platforms that support multiple products and teams.
 
-The current roadmap does **not** restart basic programming solely because a later Applied AI capability is missing.
+Core topics:
+- AI application and platform architecture
+- Model gateways, routing and provider abstraction
+- Multi-tenant isolation and authorization
+- Shared retrieval and tool platforms
+- Durable workflow execution and distributed coordination
+- Agent lifecycle, state, retries and recovery
+- Evaluation platforms and continuous quality monitoring
+- Observability across models, tools and business workflows
+- Cost allocation, budgets and capacity management
+- Data governance, privacy, auditability and compliance
+- Model/prompt/configuration lifecycle management
+- Resilience, disaster recovery and vendor portability
+- Architecture decision records and technical trade-offs
 
-## How to progress
+**Exit evidence:** An architecture proposal backed by a working reference implementation, operational measurements, threat model, cost model and failure/recovery demonstrations.
 
-A topic should generally follow:
+## FDE capability track — integrated throughout
 
-1. Establish the real problem.
-2. Ask why the concept exists.
-3. Let the learner reason.
-4. Challenge the reasoning with a counterexample.
-5. Explain only what is needed to close the gap.
-6. Apply the concept in an exercise or project.
-7. Check understanding.
-8. Record durable knowledge.
-9. Move forward.
+FDE is not a separate technology syllabus. Practice these capabilities alongside projects:
+- Discover the customer's actual workflow and pain point
+- Decide whether AI is appropriate
+- Identify the smallest useful solution
+- Integrate with existing APIs, identity, data and operational systems
+- Prototype quickly without ignoring production constraints
+- Work with stakeholders and communicate trade-offs
+- Measure adoption, time saved, quality and business value
+- Support rollout, feedback and iteration
 
-Do not rush to advanced technologies before the underlying system concepts are understood.
+## Portfolio sequence
+
+Build at least two substantial, independently runnable artifacts:
+
+1. **Applied AI application:** A real workflow using an LLM, retrieval and/or tools, with evaluation data, automated tests, tracing, security boundaries, cost and latency evidence.
+2. **Production workflow / agent system:** Stateful execution, tool permissions, human approval, retries, idempotency, failure recovery, observability and evaluation.
+
+Each project should include:
+- problem and user
+- architecture diagram and decision records
+- setup and deployment instructions
+- tests and representative evaluation cases
+- measured quality, latency and cost
+- threat model and failure analysis
+- demo and limitations
+
+## Progression and assessment
+
+For each major topic:
+1. Identify the real problem.
+2. Explain the concept and its trade-offs.
+3. Ask the Builder to reason through a scenario.
+4. Implement a small working slice.
+5. Test normal, edge and failure cases.
+6. Measure where measurement is meaningful.
+7. Record the decision and evidence.
+8. Move forward when the Builder can explain, implement and debug it.
+
+Target session balance:
+- 30% concepts and architecture reasoning
+- 50% implementation
+- 20% testing, evaluation and review
+
+Short sessions remain valid. Prefer consistent forward progress and focused assessments over lengthy theoretical revision.
+
+## Definition of readiness
+
+The Builder is ready for Applied AI engineering roles when they can independently design, implement, test, deploy, evaluate and debug an AI-enabled application, explain its limitations and security boundaries, and demonstrate quality and operational evidence.
+
+The longer-term AI Architect destination requires repeated ownership of system-level decisions, platform trade-offs, reliability, governance, cross-team integration and business outcomes—not merely completion of courses or knowledge of frameworks.
